@@ -52,6 +52,14 @@
           "default": 5000,
           "minimum": 0,
           "description": "Milliseconds to wait after the last .twig file change before re-indexing components. Each new change restarts the timer."
+        },
+        "drupalSDCHelper.excludePatterns": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional glob patterns for files and folders to skip when searching for components, for example \"**/vendor/**\". Useful together with broad component directory patterns such as \"**/themes/custom/*/components/**\"."
         }
       }
     }

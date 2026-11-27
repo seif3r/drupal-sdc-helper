@@ -4,11 +4,12 @@ import * as path from "path";
 import { ComponentCompletionItemProvider } from "./ComponentCompletionItemProvider";
 import { ComponentPropsCompletionItemProvider } from "./ComponentPropsCompletionItemProvider";
 import { ComponentDefinitionProvider } from "./ComponentDefinitionProvider";
-import { refreshComponentIndex } from "./ComponentIndexer";
+import { initComponentIndexer, refreshComponentIndex } from "./ComponentIndexer";
 import { ComponentHoverProvider } from "./ComponentHoverProvider";
 import { ComponentSlotsCompletionItemProvider } from "./ComponentSlotsCompletionItemProvider";
 
 export function activate(context: vscode.ExtensionContext) {
+  initComponentIndexer(context);
   refreshComponentIndex();
   const completionProvider = vscode.languages.registerCompletionItemProvider(
     { language: "twig", scheme: "file" },
