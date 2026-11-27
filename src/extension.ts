@@ -7,10 +7,12 @@ import { ComponentDefinitionProvider } from "./ComponentDefinitionProvider";
 import { initComponentIndexer, refreshComponentIndex } from "./ComponentIndexer";
 import { ComponentHoverProvider } from "./ComponentHoverProvider";
 import { ComponentSlotsCompletionItemProvider } from "./ComponentSlotsCompletionItemProvider";
+import { registerComponentPropsDiagnostics } from "./ComponentPropsDiagnostics";
 
 export function activate(context: vscode.ExtensionContext) {
   initComponentIndexer(context);
   refreshComponentIndex();
+  registerComponentPropsDiagnostics(context);
   const completionProvider = vscode.languages.registerCompletionItemProvider(
     { language: "twig", scheme: "file" },
     new ComponentCompletionItemProvider(),
@@ -27,6 +29,9 @@ export function activate(context: vscode.ExtensionContext) {
     " ",
     ",",
     "\n",
+    ":",
+    "'",
+    '"',
   );
 
   const slotsCompletionProvider = vscode.languages.registerCompletionItemProvider(
